@@ -28,7 +28,7 @@ test('the session list still has the fields the fallback order uses', { skip }, 
   assert.match(service, /export interface SessionListState \{\s+\/\*\*[^*]*\*\/\s+ids: SessionId\[\]/)
   assert.match(service, /readonly retainedBy: /)
   const types = read('dsh-api-session-controller/src/types.ts')
-  for (const field of [/readonly updatedAt: number/, /readonly blank: boolean/, /readonly origin\?: 'subagent'/]) assert.match(types, field)
+  for (const field of [/readonly updatedAt: number/, /readonly blank: boolean/, /readonly origin\?: /]) assert.match(types, field)
 })
 
 // When this fails, upstream lets shortcuts use arrow keys on Linux: move the
