@@ -49,12 +49,25 @@ test('from no current session, Alt+Down opens the first and Alt+Up the last', ()
   assert.deepEqual(s.opened, [['session', 'a'], ['session', 'd']])
 })
 
-test('without sidebar rows, falls back to recency and skips subagents and other blanks', () => {
+test('without sidebar rows, falls back to recency and skips other blank sessions', () => {
   const s = setup({
     rows: [],
     sessions: [
       { id: 'old', updatedAt: 1 }, { id: 'new', updatedAt: 3 }, { id: 'mid', updatedAt: 2 },
       { id: 'sub', updatedAt: 4, origin: 'subagent' }, { id: 'empty', updatedAt: 5, blank: true },
+    ],
+    current: 'new',
+  })
+  s.press('ArrowDown')
+  assert.deepEqual(s.opened, [['session', 'mid']])
+})
+
+test('the recency fallback skips every session that has an origin, as the sidebar does', () => {
+  const s = setup({
+    rows: [],
+    sessions: [
+      { id: 'new', updatedAt: 5 }, { id: 'side', updatedAt: 4, origin: 'side' },
+      { id: 'sub', updatedAt: 3, origin: 'subagent' }, { id: 'mid', updatedAt: 2 },
     ],
     current: 'new',
   })

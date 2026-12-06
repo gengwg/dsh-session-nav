@@ -37,11 +37,11 @@ window.__ModuleLoader__.load({
       const snapshot = () => ctx.sessions.list.getSnapshot()
       const currentId = list => Object.values(list.byId).find(s => (s.retainedBy?.mainView ?? 0) > 0)?.id
 
-      /** Same membership as the sidebar's own filter: no subagents, no blank session but the current one. */
+      /** Same membership as the sidebar's own filter: only top-level sessions (no origin, so no subagent or side session), no blank session but the current one. */
       function byRecency(list, current) {
         return list.ids
           .map(id => list.byId[id])
-          .filter(s => s !== undefined && s.origin !== 'subagent' && (!s.blank || s.id === current))
+          .filter(s => s !== undefined && s.origin === undefined && (!s.blank || s.id === current))
           .sort((a, b) => b.updatedAt - a.updatedAt || (a.id < b.id ? -1 : 1))
           .map(s => s.id)
       }

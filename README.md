@@ -29,7 +29,8 @@ Reload the page or restart dsh to load it. To remove it:
 
 Sessions follow the sidebar, top to bottom, through every expanded workspace.
 When the sidebar is hidden it falls back to the session list, most recently
-updated first, without subagent and blank sessions. It stops at the first and last session instead of wrapping around.
+updated first, without blank sessions or sessions started from another one
+(subagents and, in newer DSH, side sessions). It stops at the first and last session instead of wrapping around.
 
 A workspace step opens the first session of the workspace above or below. If that
 workspace is collapsed or empty, it opens the workspace, which brings up its
