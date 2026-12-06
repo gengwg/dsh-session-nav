@@ -70,6 +70,11 @@ DSH_NODE_MODULES=<dsh>/node_modules \
 DSH_BIN=<dsh>/lib/bin.js npm test            # plus the upstream checks
 ```
 
+## See also
+
+- [dsh-message-links](https://github.com/gengwg/dsh-message-links): clickable links in the messages you send.
+- [DSH for Linux](https://github.com/gengwg/dsh-linux): an unofficial Linux desktop client for DeepSeek Harness.
+
 ## License
 
 MIT
