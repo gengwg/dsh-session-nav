@@ -51,14 +51,18 @@ and cannot be rebound there.
 
 ## Compatibility and upgrades
 
-DSH `>=0.2.2-rc.5 <0.3.0`. CI runs against the pinned release and against the
+DSH `>=0.2.2-rc.5 <0.4.0`. CI runs against the pinned release and against the
 current `latest` and `alpha`, weekly as well as on every push. It checks that:
 
 - the sidebar rows still carry the `session:` and `workspace:` keys the plugin
   reads, and the session list and workspace APIs still have the fields it uses;
+- the sidebar still hides only subagent and side sessions, as the fallback does;
 - the shortcut service still reserves arrow keys. When this check fails, the
   plugin should move to the shortcut service so the keys show up in Settings;
 - a real `dsh` web server discovers the plugin and serves its browser half.
+
+The discovery check accepts an `alpha` newer than that range, so a red `alpha`
+run means something broke, not only that the range needs widening.
 
 ## Development
 

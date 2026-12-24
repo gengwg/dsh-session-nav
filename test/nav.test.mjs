@@ -62,7 +62,7 @@ test('without sidebar rows, falls back to recency and skips other blank sessions
   assert.deepEqual(s.opened, [['session', 'mid']])
 })
 
-test('the recency fallback skips every session that has an origin, as the sidebar does', () => {
+test('the recency fallback skips subagent and side sessions, as the sidebar does', () => {
   const s = setup({
     rows: [],
     sessions: [
@@ -73,6 +73,20 @@ test('the recency fallback skips every session that has an origin, as the sideba
   })
   s.press('ArrowDown')
   assert.deepEqual(s.opened, [['session', 'mid']])
+})
+
+test('the recency fallback keeps rewound sessions, as the sidebar does', () => {
+  const s = setup({
+    rows: [],
+    sessions: [
+      { id: 'newest', updatedAt: 9 }, { id: 'new', updatedAt: 6 }, { id: 'rewound', updatedAt: 5, origin: 'rewind' },
+      { id: 'mid', updatedAt: 4 }, { id: 'oldest', updatedAt: 1 },
+    ],
+    current: 'rewound',
+  })
+  s.press('ArrowDown')
+  s.press('ArrowUp')
+  assert.deepEqual(s.opened, [['session', 'mid'], ['session', 'new']])
 })
 
 test('Alt+Shift+Down opens the first session of the next workspace', () => {

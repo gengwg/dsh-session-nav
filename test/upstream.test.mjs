@@ -31,6 +31,12 @@ test('the session list still has the fields the fallback order uses', { skip }, 
   for (const field of [/readonly updatedAt: number/, /readonly blank: boolean/, /readonly origin\?: /]) assert.match(types, field)
 })
 
+// The fallback order hides the same sessions. DSH before 0.3 has no side sessions.
+test('the sidebar hides only subagent and side sessions', { skip }, () => {
+  assert.match(read('dsh-client-ui-workspace/src/client/tree.ts'),
+    /function sessionVisible\([^{]*\{\s+if \(session\.origin === 'subagent'(?: \|\| session\.origin === 'side')?\) return false\n\s+if \(session\.blank && session\.id !== current\) return false\n/)
+})
+
 // When this fails, upstream lets shortcuts use arrow keys on Linux: move the
 // keys onto ctx.shortcuts so they show, and can be changed, in Settings.
 test('the shortcuts service still reserves arrow keys', { skip }, () => {
