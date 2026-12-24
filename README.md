@@ -56,6 +56,7 @@ current `latest` and `alpha`, weekly as well as on every push. It checks that:
 
 - the sidebar rows still carry the `session:` and `workspace:` keys the plugin
   reads, and the session list and workspace APIs still have the fields it uses;
+- the sidebar still hides only subagent and side sessions, as the fallback does;
 - the shortcut service still reserves arrow keys. When this check fails, the
   plugin should move to the shortcut service so the keys show up in Settings;
 - a real `dsh` web server discovers the plugin and serves its browser half.
